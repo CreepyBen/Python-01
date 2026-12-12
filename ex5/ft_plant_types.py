@@ -34,10 +34,10 @@ class Plant:
         else:
             self._age = new_age
 
-    def grow(self):
+    def grow(self) -> None:
         self._height += self.growth_rate
 
-    def age(self):
+    def age(self) -> None:
         self._age += 1
 
     def show(self) -> None:
@@ -52,6 +52,18 @@ class Flower(Plant):
                  color: str, growth_rate: float) -> None:
         super().__init__(name, height, age, growth_rate)
         self.color = color
+        self.has_bloomed = False
+
+    def bloom(self) -> None:
+        self.has_bloomed = True
+
+    def show(self) -> None:
+        super().show()
+        print(f" Color: {self.color}")
+        if not self.has_bloomed:
+            print(f" {self._name.capitalize()} has not bloomed yet")
+        else:
+            print(f" {self._name.capitalize()} is blooming beautifully!\n")
 
 
 class Tree(Plant):
@@ -61,12 +73,61 @@ class Tree(Plant):
         super().__init__(name, height, age, growth_rate)
         self.trunk_diameter = trunk_diameter
 
+    def produce_shade(self):
+        print(f"Tree {self._name.capitalize()} now produces a shade of "
+              f"{self._height}cm long and {self.trunk_diameter}cm wide.\n")
+
+    def show(self) -> None:
+        super().show()
+        print(f" Trunk diameter: {self.trunk_diameter}cm")
+
 
 class Vegetable(Plant):
     def __init__(self, name: str,
                  height: float, age: int,
-                 harvest_season: str, nutritional_value: int,
+                 harvest_season: str,
                  growth_rate: float) -> None:
         super().__init__(name, height, age, growth_rate)
         self.harvest_season = harvest_season
-        self.nutritional_value = nutritional_value
+        self.nutritional_value = 0
+
+    def age(self) -> None:
+        super().age()
+        self.nutritional_value += 1
+
+    def show(self) -> None:
+        super().show()
+        print(f" Harvest season: {self.harvest_season.capitalize()}")
+        print(f" Nutritional value: {self.nutritional_value}")
+
+
+def main():
+    print("=== Garden Plant Types ===")
+
+    print("=== Flower")
+    rose = Flower("rose", 15.0, 10, "red", 2.0)
+    rose.show()
+    print("[asking the rose to bloom]")
+    rose.bloom()
+    rose.show()
+
+    print("=== Tree")
+    oak = Tree("oak", 200.0, 365, 5.0, 10.0)
+    oak.show()
+    print("[asking the oak to produce shade]")
+    oak.produce_shade()
+
+    print("=== Vegetable")
+    tomato = Vegetable("tomato", 5.0, 10, "April", 2.1)
+    tomato.show()
+
+    print("[make tomato grow and age for 20 days]")
+    for i in range(20):
+        tomato.grow()
+        tomato.age()
+
+    tomato.show()
+
+
+if __name__ == "__main__":
+    main()
